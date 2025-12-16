@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Gryflib.ViewModels"
+             xmlns:views="clr-namespace:Gryflib.Views"
+             x:Class="Gryflib.Views.MainView"
+             x:DataType="vm:MainViewModel">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+    <!--wszystko przechodzi przez mainview, mainview zaesze aktywny i prze³¹cza widoki w contentcontrolu-->
+
+    <Grid RowDefinitions="Auto,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,Auto" Height="750" Width="1000">
+        <Border Grid.Row="0" Grid.ColumnSpan="9" Background="#6E717D" />
+        <Image Grid.Row="0"  Grid.Column="0" Source="/Assets/logo.png"  Width="110" Stretch="Uniform"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="10" VerticalAlignment="Center" Text="{Binding SearchText}" Watermark="Szukaj ..." Width="300" Grid.ColumnSpan="4"/>
+        <Button Command="{Binding GoToLoginCommand}"  Grid.Column="5" Margin="10" VerticalAlignment="Center" Content="{Binding LoginState.Text }" />
+        <!--przycisk dodaj ksi¹¿kê widoczny tylko dla admina (todo)-->
+        <Button Command="{Binding GoToNewListingCommand}"  Grid.Column="6" Margin="10" Content="Dodaj ksi¹¿kê" IsVisible="{Binding CurrentAccount.Admin}" />
+
+        <ContentControl Grid.Row="1" Grid.RowSpan="7" Grid.ColumnSpan="7" Content="{Binding CurrentPage}">
+            <ContentControl.DataTemplates>
+
+                <DataTemplate DataType="vm:NewListingModel">
+                    <views:NewListingView/>
+                </DataTemplate>
+
+              
+                <DataTemplate DataType="vm:LoginViewModel">
+                    <views:LoginView/>
+                </DataTemplate>
+
+                <DataTemplate DataType="vm:LandingViewModel">
+                    <views:LandingView/>
+                </DataTemplate>
+
+                <DataTemplate DataType="vm:ListingDetailsViewModel">
+                    <views:ListingDetailsView/>
+                </DataTemplate>
+
+            </ContentControl.DataTemplates>
+          </ContentControl>
+
+    </Grid>
+
+</UserControl>
+

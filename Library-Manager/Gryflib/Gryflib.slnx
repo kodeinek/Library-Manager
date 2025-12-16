@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Gryflib.Browser/Gryflib.Browser.csproj" />
+  <Project Path="Gryflib.Desktop/Gryflib.Desktop.csproj" />
+  <Project Path="Gryflib/Gryflib.csproj" />
+</Solution>

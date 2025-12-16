@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:av="clr-namespace:ActiproSoftware.UI.Avalonia.Input"
+
+
+             xmlns:vm="clr-namespace:Gryflib.ViewModels"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="Gryflib.Views.LandingView"
+             x:DataType="vm:LandingViewModel">
+
+      <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:LandingViewModel />
+  </Design.DataContext>
+
+
+
+
+
+<ListBox x:Name="BookListBox" ItemsSource="{Binding BookList}">
+  <ListBox.ItemTemplate>
+    <DataTemplate>
+      <Border Padding="4" CornerRadius="4" Classes.green="{Binding IsInLibrary}">
+        <Button Content="{Binding Title}"
+                Background="Transparent"
+                BorderThickness="0"
+                HorizontalAlignment="Left"
+                Cursor="Hand"
+                Foreground="Blue"
+                Command="{Binding $parent[ListBox].((vm:LandingViewModel)DataContext).GoToListingCommand}"
+                CommandParameter="{Binding Id}" />
+      </Border>
+    </DataTemplate>
+  </ListBox.ItemTemplate>
+
+  <ListBox.Styles>
+    <Style Selector="Border.green">
+      <Setter Property="Background" Value="LightGreen"/>
+    </Style>
+    <Style Selector="Border:not(.green)">
+      <Setter Property="Background" Value="#FFCC6666"/>
+    </Style>
+  </ListBox.Styles>
+</ListBox>
+
+
+
+
+
+
+
+
+
+</UserControl>
+
+			 

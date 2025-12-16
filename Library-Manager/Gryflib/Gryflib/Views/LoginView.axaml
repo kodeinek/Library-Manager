@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Gryflib.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="Gryflib.Views.LoginView" 
+             x:DataType="vm:LoginViewModel">
+
+
+    <Design.DataContext>
+    <vm:LoginViewModel/>
+  </Design.DataContext>
+
+    <Grid RowDefinitions="Auto,*,*,*,*,*" ColumnDefinitions="*,*,*,*,*,*,Auto">
+        <StackPanel Margin="20" Spacing="15" Grid.ColumnSpan="4">
+
+          
+            <TextBox Watermark="Login" Text="{Binding Login}"/>
+            <TextBox Watermark="Has³o" Text="{Binding Password}"/>
+            <TextBlock Text="{Binding LoginFail}" Foreground="Red" Margin="0,8,0,0" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Left">
+                <Button Content="Login" Command="{Binding Login_Command}"/>
+                <Button Content="Anuluj" Command="{Binding Cancel_Command}"/>
+            </StackPanel>
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,11 @@
+USE gryflibdb;
+
+CREATE TABLE IF NOT EXISTS Holders (
+    Id       INT AUTO_INCREMENT PRIMARY KEY,
+    Name     VARCHAR(100)  NOT NULL,
+    Surname  VARCHAR(100)  NOT NULL,
+    Email    VARCHAR(255)  NOT NULL,
+    Password VARCHAR(255)  NOT NULL,
+    Login    VARCHAR(100)  NOT NULL UNIQUE,
+    Admin    TINYINT(1)    NOT NULL DEFAULT 0
+);

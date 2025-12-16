@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Gryflib.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="600"
+             x:Class="Gryflib.Views.NewListingView"
+             x:DataType="vm:NewListingModel">
+
+
+    <!--brak kontekstu danych w podgl¹dzie na tej stronie, potrzebny konstruktor bez parametrów w NewListingModel-->
+    <!--pze³¹czy³em na baze danych, sam podgl¹c do niej nie siêga.--> 
+      <Design.DataContext>
+    <vm:NewListingModel />
+  </Design.DataContext>
+              
+      <Grid  ColumnDefinitions="*,*,*,*,*,*,Auto" Height="600">
+      <StackPanel Margin="20" Spacing="15" Grid.ColumnSpan="4" >
+        <TextBlock Text="Dodaj/Edytuj" FontSize="20" FontWeight="Bold"/>
+        <TextBox Watermark="Tytu³" Text="{Binding Title}"/>
+        <TextBox Watermark="Autor" Text="{Binding HeldBy}"/>
+        <TextBox Watermark="Opis" Text="{Binding Description}" AcceptsTab="True" VerticalAlignment="Stretch" Height="333" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+          <Button Content="Anuluj" Command="{Binding CancelCommand}"/>
+          <Button Content="Zapisz" Command="{Binding SaveCommand}"/>
+        </StackPanel>
+
+
+      </StackPanel>
+
+    <ListBox ItemsSource="{Binding CategoryList}" Grid.Column="4" Grid.ColumnSpan="2">
+        <ListBox.ItemTemplate>
+            <DataTemplate DataType="vm:Pair">
+                <CheckBox IsChecked="{Binding Selected}" 
+                          Content="{Binding Text}"
+                          Margin="4"/>
+            </DataTemplate>
+        </ListBox.ItemTemplate>
+    </ListBox>
+
+    </Grid>
+
+
+
+
+</UserControl>
